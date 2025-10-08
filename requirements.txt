@@ -1,0 +1,9 @@
+streamlit
+langchain-community
+faiss-cpu
+sentence-transformers
+python-dotenv
+ebooklib
+beautifulsoup4
+requests
+pypdf
