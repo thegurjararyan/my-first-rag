@@ -99,21 +99,18 @@ def main():
     st.title("📚 PDF Chat Assistant")
     st.write("Upload your PDFs and ask questions!")
     
-    # Sidebar for API key and file upload
+    # Get API key from Streamlit secrets
+    try:
+        api_key = st.secrets["OPENROUTER_API_KEY"]
+    except:
+        st.error("⚠️ API key not configured! Please add OPENROUTER_API_KEY to Streamlit secrets.")
+        st.info("If running locally, create .streamlit/secrets.toml with your API key")
+        return
+    
+    # Sidebar for file upload
     with st.sidebar:
-        st.header("⚙️ Setup")
-        
-        # API Key input
-        api_key = st.text_input(
-            "Enter OpenRouter API Key:",
-            type="password",
-            help="Get free key from: https://openrouter.ai/keys"
-        )
-        
-        st.markdown("---")
-        
-        # File uploader
         st.header("📁 Upload PDFs")
+        
         uploaded_files = st.file_uploader(
             "Choose PDF files",
             type=['pdf'],
@@ -136,12 +133,7 @@ def main():
         st.markdown("- Ask specific questions")
         st.markdown("- Try: 'Summarize the main points'")
     
-    # Check if ready to chat
-    if not api_key:
-        st.info("👈 Enter your OpenRouter API key in the sidebar to get started")
-        st.markdown("Get a free API key from [OpenRouter](https://openrouter.ai/keys)")
-        return
-    
+    # Check if documents are processed
     if "vectorstore" not in st.session_state:
         st.info("👈 Upload PDF files in the sidebar to begin")
         return
