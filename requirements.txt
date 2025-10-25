@@ -1,9 +1,8 @@
 streamlit
-langchain-community
-faiss-cpu
-sentence-transformers
-python-dotenv
-ebooklib
-beautifulsoup4
 requests
-pypdf
+PyPDF2
+langchain
+langchain-community
+sentence-transformers
+faiss-cpu
+torch
